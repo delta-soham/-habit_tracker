@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/pixel_theme.dart';
-import '../widgets/fixed_quest_card.dart';
-import '../widgets/task_tile.dart';
+import 'lib/widgets/fixed_quest_card.dart';
+import 'lib/widgets/task_tile.dart';
 
 class TasksScreen extends StatelessWidget {
   @override
@@ -13,12 +13,25 @@ class TasksScreen extends StatelessWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('PixelTask', style: PixelTheme.darkTheme.textTheme.headlineLarge),
-            Text('LEVEL 12 • HERO', style: TextStyle(color: PixelTheme.primaryNeon, fontSize: 12, fontWeight: FontWeight.bold)),
+            Text(
+              'PixelTask',
+              style: PixelTheme.darkTheme.textTheme.headlineLarge,
+            ),
+            Text(
+              'LEVEL 12 • HERO',
+              style: TextStyle(
+                color: PixelTheme.primaryNeon,
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
         ),
         actions: [
-          IconButton(icon: Icon(Icons.settings, color: Colors.white), onPressed: () {}),
+          IconButton(
+            icon: Icon(Icons.settings, color: Colors.white),
+            onPressed: () {},
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -26,32 +39,65 @@ class TasksScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Hydration Status', style: PixelTheme.darkTheme.textTheme.titleMedium),
+            Text(
+              'Hydration Status',
+              style: PixelTheme.darkTheme.textTheme.titleMedium,
+            ),
             SizedBox(height: 12),
             _buildHydrationMainCard(),
             SizedBox(height: 24),
             Row(
               children: [
-                Expanded(child: FixedQuestCard(title: 'Sleep', detail: '8hr streak', icon: Icons.nightlight_round, color: PixelTheme.secondaryNeon)),
+                Expanded(
+                  child: FixedQuestCard(
+                    title: 'Sleep',
+                    detail: '8hr streak',
+                    icon: Icons.nightlight_round,
+                    color: PixelTheme.secondaryNeon,
+                  ),
+                ),
                 SizedBox(width: 16),
-                Expanded(child: FixedQuestCard(title: 'Workout', detail: 'Pending', icon: Icons.fitness_center, color: PixelTheme.accentNeon)),
+                Expanded(
+                  child: FixedQuestCard(
+                    title: 'Workout',
+                    detail: 'Pending',
+                    icon: Icons.fitness_center,
+                    color: PixelTheme.accentNeon,
+                  ),
+                ),
               ],
             ),
             SizedBox(height: 24),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Today's Quests", style: PixelTheme.darkTheme.textTheme.titleMedium),
+                Text(
+                  "Today's Quests",
+                  style: PixelTheme.darkTheme.textTheme.titleMedium,
+                ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: Icon(Icons.add, size: 16, color: PixelTheme.primaryNeon),
-                  label: Text('NEW TASK', style: TextStyle(color: Colors.white, fontSize: 12)),
-                  style: TextButton.styleFrom(backgroundColor: PixelTheme.cardBackground),
+                  icon: Icon(
+                    Icons.add,
+                    size: 16,
+                    color: PixelTheme.primaryNeon,
+                  ),
+                  label: Text(
+                    'NEW TASK',
+                    style: TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                  style: TextButton.styleFrom(
+                    backgroundColor: PixelTheme.cardBackground,
+                  ),
                 ),
               ],
             ),
             SizedBox(height: 12),
-            TaskTile(title: 'Complete project report', xp: '+50 XP', isDone: true),
+            TaskTile(
+              title: 'Complete project report',
+              xp: '+50 XP',
+              isDone: true,
+            ),
             TaskTile(title: 'Read 10 pages', xp: '+20 XP', isDone: false),
             TaskTile(title: 'Grocery shopping', xp: '+30 XP', isDone: false),
           ],
@@ -74,7 +120,10 @@ class TasksScreen extends StatelessWidget {
             children: [
               Container(
                 padding: EdgeInsets.all(12),
-                decoration: BoxDecoration(color: Colors.blue.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(
+                  color: Colors.blue.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Icon(Icons.water_drop, color: Colors.blue, size: 32),
               ),
               SizedBox(width: 16),
@@ -84,14 +133,27 @@ class TasksScreen extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('1,300', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.white)),
+                      Text(
+                        '1,300',
+                        style: TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6, left: 4),
-                        child: Text('ml', style: TextStyle(color: Colors.white70, fontSize: 16)),
+                        child: Text(
+                          'ml',
+                          style: TextStyle(color: Colors.white70, fontSize: 16),
+                        ),
                       ),
                     ],
                   ),
-                  Text('Keep drinking to level up!', style: TextStyle(color: PixelTheme.textDim, fontSize: 12)),
+                  Text(
+                    'Keep drinking to level up!',
+                    style: TextStyle(color: PixelTheme.textDim, fontSize: 12),
+                  ),
                 ],
               ),
             ],
@@ -111,10 +173,22 @@ class TasksScreen extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: () {},
               icon: Icon(Icons.add, color: Colors.black),
-              label: Text('Log Water', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16)),
+              label: Text(
+                'Log Water',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: PixelTheme.primaryNeon,
-                shape: RoundedRectanglePlatform.isAndroid ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)) : StadiumBorder(),
+                shape:
+                    RoundedRectanglePlatform.isAndroid
+                        ? RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        )
+                        : StadiumBorder(),
               ),
             ),
           ),
